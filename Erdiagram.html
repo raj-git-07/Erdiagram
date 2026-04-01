@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ER Diagram in HTML CSS</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #dbeafe, #f0f9ff);
+      padding: 30px;
+      color: #111827;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #1d4ed8;
+    }
+
+    .subtitle {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #374151;
+      font-size: 18px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .diagram-section, .details-section {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .section-title {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #2563eb;
+      border-bottom: 3px solid #93c5fd;
+      padding-bottom: 8px;
+    }
+
+    .diagram-area {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    /* Entity */
+    .entity {
+      width: 180px;
+      height: 70px;
+      border: 3px solid #1e3a8a;
+      background: #dbeafe;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      font-size: 20px;
+      border-radius: 8px;
+    }
+
+    /* Weak Entity */
+    .weak-entity {
+      width: 190px;
+      height: 80px;
+      border: 3px double #7c2d12;
+      background: #ffedd5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      font-size: 20px;
+      border-radius: 8px;
+    }
+
+    /* Attribute */
+    .attribute {
+      width: 150px;
+      height: 70px;
+      border: 3px solid #166534;
+      border-radius: 50%;
+      background: #dcfce7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-weight: bold;
+      padding: 10px;
+    }
+
+    /* Primary Key */
+    .primary-key {
+      width: 150px;
+      height: 70px;
+      border: 3px solid #991b1b;
+      border-radius: 50%;
+      background: #fee2e2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-weight: bold;
+      text-decoration: underline;
+      padding: 10px;
+    }
+
+    /* Multivalued Attribute */
+    .multi-attribute {
+      width: 160px;
+      height: 75px;
+      border: 3px double #6b21a8;
+      border-radius: 50%;
+      background: #f3e8ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-weight: bold;
+      padding: 10px;
+    }
+
+    /* Derived Attribute */
+    .derived-attribute {
+      width: 160px;
+      height: 75px;
+      border: 3px dashed #b45309;
+      border-radius: 50%;
+      background: #fef3c7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-weight: bold;
+      padding: 10px;
+    }
+
+    /* Relationship */
+    .relationship {
+      width: 140px;
+      height: 140px;
+      background: #e0e7ff;
+      border: 3px solid #4338ca;
+      transform: rotate(45deg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .relationship span {
+      transform: rotate(-45deg);
+      font-weight: bold;
+      font-size: 18px;
+      color: #312e81;
+    }
+
+    /* Line */
+    .line {
+      width: 80px;
+      height: 3px;
+      background: #374151;
+    }
+
+    .vertical-line {
+      width: 3px;
+      height: 60px;
+      background: #374151;
+    }
+
+    .cardinality {
+      font-size: 18px;
+      font-weight: bold;
+      color: #dc2626;
+      text-align: center;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .detail-box {
+      background: #f8fafc;
+      border-left: 5px solid #2563eb;
+      padding: 18px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .detail-box h3 {
+      margin-bottom: 10px;
+      color: #1e40af;
+    }
+
+    .detail-box p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #374151;
+    }
+
+    .example {
+      margin-top: 25px;
+      background: #eff6ff;
+      padding: 20px;
+      border-radius: 12px;
+      border: 2px dashed #60a5fa;
+    }
+
+    .example h3 {
+      margin-bottom: 15px;
+      color: #1d4ed8;
+    }
+
+    .example p {
+      line-height: 1.7;
+      color: #334155;
+    }
+
+    @media (max-width: 768px) {
+      .diagram-area {
+        flex-direction: column;
+      }
+
+      .line {
+        width: 3px;
+        height: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>ER Diagram Representation</h1>
+    <p class="subtitle">Using HTML and CSS to show all main ER Diagram symbols and details</p>
+
+    <div class="diagram-section">
+      <h2 class="section-title">ER Diagram Symbols</h2>
+
+      <div class="diagram-area">
+        <div class="entity">STUDENT</div>
+        <div class="attribute">Name</div>
+        <div class="primary-key">Student_ID</div>
+        <div class="multi-attribute">Phone No</div>
+        <div class="derived-attribute">Age</div>
+        <div class="relationship"><span>ENROLLS</span></div>
+        <div class="weak-entity">DEPENDENT</div>
+      </div>
+    </div>
+
+    <div class="diagram-section">
+      <h2 class="section-title">Simple ER Diagram Example</h2>
+
+      <div class="diagram-area">
+        <div class="attribute">Course_ID</div>
+        <div class="line"></div>
+        <div class="entity">COURSE</div>
+        <div class="line"></div>
+        <div class="relationship"><span>TAKES</span></div>
+        <div class="line"></div>
+        <div class="entity">STUDENT</div>
+        <div class="line"></div>
+        <div class="primary-key">Student_ID</div>
+      </div>
+
+      <div style="margin-top:20px; text-align:center;">
+        <div class="cardinality">One Student → Many Courses</div>
+      </div>
+    </div>
+
+    <div class="details-section">
+      <h2 class="section-title">ER Diagram Details</h2>
+
+      <div class="details-grid">
+        <div class="detail-box">
+          <h3>1. Entity</h3>
+          <p>
+            Entity represents a real-world object or thing. It is shown by a rectangle.
+            Example: Student, Employee, Course, Department.
+          </p>
+        </div>
+
+        <div class="detail-box">
+          <h3>2. Attribute</h3>
+          <p>
+            Attribute describes the properties of an entity. It is shown by an oval shape.
+            Example: Name, Age, Salary, Address.
+          </p>
+        </div>
+
+        <div class="detail-box">
+          <h3>3. Primary Key</h3>
+          <p>
+            A primary key uniquely identifies each record in an entity. It is usually underlined.
+            Example: Student_ID, Employee_ID.
+          </p>
+        </div>
+
+        <div class="detail-box">
+          <h3>4. Multivalued Attribute</h3>
+          <p>
+            A multivalued attribute can have more than one value for a single entity.
+            It is shown by a double oval.
+            Example: Phone Numbers, Skills.
+          </p>
+        </div>
+
+        <div class="detail-box">
+          <h3>5. Derived Attribute</h3>
+          <p>
+            A derived attribute is calculated from another attribute. It is shown by a dashed oval.
+            Example: Age derived from Date of Birth.
+          </p>
+        </div>
+
+        <div class="detail-box">
+          <h3>6. Relationship</h3>
+          <p>
+            Relationship shows how entities are connected to each other. It is represented by a diamond.
+            Example: Student ENROLLS in Course.
+          </p>
+        </div>
+
+        <div class="detail-box">
+          <h3>7. Weak Entity</h3>
+          <p>
+            Weak entity depends on another entity for its existence. It is represented by a double rectangle.
+            Example: Dependent of an Employee.
+          </p>
+        </div>
+
+        <div class="detail-box">
+          <h3>8. Cardinality</h3>
+          <p>
+            Cardinality tells how many instances of one entity are related to another.
+            Types: One-to-One, One-to-Many, Many-to-Many.
+          </p>
+        </div>
+      </div>
+
+      <div class="example">
+        <h3>Example Explanation</h3>
+        <p>
+          In a college database, <b>STUDENT</b> and <b>COURSE</b> are entities.
+          <b>Student_ID</b> is the primary key of STUDENT.
+          <b>Name</b> and <b>Age</b> are attributes.
+          A student can <b>TAKE</b> many courses, so this becomes a relationship.
+          If one student has multiple phone numbers, then <b>Phone No</b> is a multivalued attribute.
+        </p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
